@@ -98,4 +98,8 @@ runs:
         ARKO_FAIL_ON: ${{ inputs.fail-on }}
         ARKO_MAX_WAIT_SECONDS: ${{ inputs.max-wait-seconds }}
         ARKO_EXCLUDE: ${{ inputs.exclude }}
-      run: bash "${{ github.action_path }}/scan.sh"
+      # $GITHUB_ACTION_PATH, not ${{ github.action_path }}: the expression is
+      # expanded on the host (/home/runner/_work/_actions/...), which does not
+      # exist inside a container job; the runner translates the env var to the
+      # container mount (/__w/_actions/...). Identical on non-container runners.
+      run: bash "$GITHUB_ACTION_PATH/scan.sh"
