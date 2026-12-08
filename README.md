@@ -86,6 +86,12 @@ public repository you can reference it directly with
 
 ## Troubleshooting
 
+- **`scan.sh: No such file or directory` (exit 127) in a container job** —
+  fixed in the current version: the action now starts its script from
+  `$GITHUB_ACTION_PATH`, which the runner maps into the container. Update
+  your pin to the latest commit. The job's container image must also have
+  `bash`, `curl`, `jq` and `zip` installed (hosted Ubuntu runners have them;
+  slim images often lack `jq` and `zip`).
 - **401/403 on upload-url or start** — the token is missing, wrong, or the
   organisation is not enabled for Build Scan. Re-create the token under
   **Admin → API Access** and check the `ARKO_API_TOKEN` secret. New
